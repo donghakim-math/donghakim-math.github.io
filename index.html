@@ -951,14 +951,14 @@
     var count = function (t) { return items.filter(function (p) { return !t || p.type === t; }).length; };
     root.innerHTML = pageHead(tab, 'Publications & Preprints') +
       '<div class="toolbar"><div class="segmented" role="tablist">' +
-      [['all', t('all'), count()], ['publication', 'Publications', count('publication')], ['preprint', 'Preprints', count('preprint')]].map(function (s) {
+      [['all', t('all'), count()], ['preprint', 'Preprints', count('preprint')], ['publication', 'Publications', count('publication')]].map(function (s) {
         return '<button type="button" data-f="' + s[0] + '" class="' + (pubFilter === s[0] ? 'active' : '') + '">' + s[1] + '<span class="cnt">' + s[2] + '</span></button>';
       }).join('') + '</div><input class="search" type="search" placeholder="' + esc(t('search')) + '" value="' + esc(pubQuery) + '"></div><div id="pub-list"></div>';
 
     var list = root.querySelector('#pub-list');
     function draw() {
       var q = pubQuery.trim().toLowerCase();
-      var groups = [['publication', 'Publications'], ['preprint', 'Preprints']].filter(function (g) { return pubFilter === 'all' || pubFilter === g[0]; });
+      var groups = [['preprint', 'Preprints'], ['publication', 'Publications']].filter(function (g) { return pubFilter === 'all' || pubFilter === g[0]; });
       var html = '';
       groups.forEach(function (g) {
         var ps = sortPubs(items.filter(function (p) {
